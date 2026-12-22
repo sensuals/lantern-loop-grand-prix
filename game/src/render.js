@@ -335,6 +335,8 @@ function drawFinishArch(ctx, x, y, s, roadHalfW) {
 function drawSprite(ctx, sprite, seg, scale, destX, destY) {
   const s = scale * sprite.scale;
   if (s <= 0.002) return;
+  // Overhead banners/arches would fill the frame when the camera is under them.
+  if ((sprite.kind === 'banner' || sprite.kind === 'finish-arch') && seg.p1.camera.z < 1500) return;
   const clipH = seg.clip ? Math.max(0, destY - seg.clip) : 0;
   if (clipH > 420 * s) return;
   ctx.save();

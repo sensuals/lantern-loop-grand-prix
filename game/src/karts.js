@@ -9,13 +9,13 @@ export const OFFROAD_LIMIT = MAX_SPEED / 3.4;
 export const CENTRIFUGAL = 0.31;
 
 export const RIVAL_DEFS = [
-  { name: 'SARI', color: '#ffcf3f', trim: '#7a4b00', skill: 0.985, aggression: 0.7 },
-  { name: 'BIMO', color: '#37c8ff', trim: '#064b66', skill: 0.972, aggression: 0.5 },
-  { name: 'PUTRI', color: '#ff6fa5', trim: '#6e1236', skill: 0.978, aggression: 0.6 },
-  { name: 'JOKO', color: '#7ee06f', trim: '#1e5714', skill: 0.955, aggression: 0.4 },
-  { name: 'DEWI', color: '#b78bff', trim: '#3d1a78', skill: 0.962, aggression: 0.55 },
-  { name: 'RUDI', color: '#ff8a3d', trim: '#6e3200', skill: 0.945, aggression: 0.8 },
-  { name: 'LALA', color: '#4fe3c1', trim: '#06594a', skill: 0.95, aggression: 0.45 },
+  { name: 'SARI', color: '#ffcf3f', trim: '#7a4b00', skill: 0.962, aggression: 0.7 },
+  { name: 'BIMO', color: '#37c8ff', trim: '#064b66', skill: 0.95, aggression: 0.5 },
+  { name: 'PUTRI', color: '#ff6fa5', trim: '#6e1236', skill: 0.956, aggression: 0.6 },
+  { name: 'JOKO', color: '#7ee06f', trim: '#1e5714', skill: 0.934, aggression: 0.4 },
+  { name: 'DEWI', color: '#b78bff', trim: '#3d1a78', skill: 0.94, aggression: 0.55 },
+  { name: 'RUDI', color: '#ff8a3d', trim: '#6e3200', skill: 0.924, aggression: 0.8 },
+  { name: 'LALA', color: '#4fe3c1', trim: '#06594a', skill: 0.93, aggression: 0.45 },
 ];
 
 export function makeRacers(trackLen) {
