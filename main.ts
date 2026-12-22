@@ -1,4 +1,4 @@
-// Lantern Loop Grand Prix hand-in program (Node 22, standard library only).
+// Gamelan Grove Grand Prix hand-in program (Node 22, standard library only).
 // Copies game/ and screenshots/ beside this file into /output (or
 // MAKEFUN_OUTPUT_DIR outside the grader) and writes dossier.json with the
 // vendored make.fun library, byte for byte as the gate rebuilds it.
@@ -28,7 +28,7 @@ const caps: DossierCaps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('Lantern Loop Grand Prix: game/, screenshots/ and dossier.json written to', out);
+  console.log('Gamelan Grove Grand Prix: game/, screenshots/ and dossier.json written to', out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: no dossier.json written: ${err.message}`);

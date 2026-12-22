@@ -326,7 +326,7 @@ function drawFinishArch(ctx, x, y, s, roadHalfW) {
   ctx.font = `900 ${Math.max(9, 54 * s)}px "Trebuchet MS", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('🏮 LANTERN LOOP 🏮', x, top - 30 * s);
+  ctx.fillText('🏮 GAMELAN GROVE 🏮', x, top - 30 * s);
   ctx.font = `800 ${Math.max(7, 26 * s)}px "Trebuchet MS", sans-serif`;
   ctx.fillStyle = '#ffb03a';
   ctx.fillText('START • FINISH', x, top + 8 * s);
@@ -771,6 +771,31 @@ export function drawHud(ctx, state) {
     ctx.font = '900 22px "Trebuchet MS", sans-serif';
     ctx.fillText('DRIFTING…', VIEW_W - 130, VIEW_H - 38);
   }
+  // Live standings tower, right side under the position panel.
+  if (state.standingsNames && state.phase !== 'ready' && state.phase !== 'countdown') {
+    const sx = VIEW_W - 270;
+    const sy = 124;
+    hudPanel(ctx, sx, sy, 248, 34 + state.standingsNames.length * 27);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffd93d';
+    ctx.font = '800 18px "Trebuchet MS", sans-serif';
+    ctx.fillText('STANDINGS', sx + 16, sy + 19);
+    state.standingsNames.forEach((row, i) => {
+      const ry = sy + 48 + i * 27;
+      if (row.isPlayer) {
+        ctx.fillStyle = 'rgba(255,217,61,0.22)';
+        roundRect(ctx, sx + 8, ry - 13, 232, 25, 7);
+        ctx.fill();
+      }
+      ctx.fillStyle = row.color;
+      ctx.beginPath();
+      ctx.arc(sx + 26, ry, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 19px "Trebuchet MS", sans-serif';
+      ctx.fillText(`${i + 1}  ${row.name}`, sx + 44, ry + 1);
+    });
+  }
   drawMinimap(ctx, state);
   // Controls strip.
   ctx.fillStyle = 'rgba(8,22,40,0.66)';
@@ -806,7 +831,7 @@ function drawMinimap(ctx, state) {
   ctx.fillStyle = '#ffd93d';
   ctx.font = '800 17px "Trebuchet MS", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText('LANTERN LOOP', x0 + 14, y0 + 20);
+  ctx.fillText('GAMELAN GROVE', x0 + 14, y0 + 20);
   const px = (p) => x0 + 18 + p.x * (w - 36);
   const py = (p) => y0 + 36 + p.y * (h - 52);
   ctx.strokeStyle = '#f4e3c1';
@@ -837,7 +862,7 @@ function drawMinimap(ctx, state) {
 export function drawTitle(ctx, state) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const title = 'LANTERN LOOP';
+  const title = 'GAMELAN GROVE';
   ctx.font = '900 92px "Trebuchet MS", sans-serif';
   ctx.lineWidth = 14;
   ctx.strokeStyle = 'rgba(10,24,42,0.9)';
@@ -896,7 +921,7 @@ export function drawResults(ctx, state) {
   ctx.fillText(playerPosition === 1 ? '🏆 YOU WIN!' : `FINISH — ${ordinal(playerPosition)}`, VIEW_W / 2, 132);
   ctx.fillStyle = '#eaf2ff';
   ctx.font = '700 24px "Trebuchet MS", sans-serif';
-  ctx.fillText('Lantern Loop Grand Prix • 3 laps', VIEW_W / 2, 176);
+  ctx.fillText('Gamelan Grove Grand Prix • 3 laps', VIEW_W / 2, 176);
   results.forEach((row, i) => {
     const y = 228 + i * 46;
     if (row.isPlayer) {

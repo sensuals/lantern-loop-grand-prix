@@ -1,11 +1,11 @@
-# Lantern Loop Grand Prix
+# Gamelan Grove Grand Prix
 
 [![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
 [![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/sensuals/lantern-loop-grand-prix/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
 [![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/sensuals/lantern-loop-grand-prix/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
 
 A complete original kart racer that plays offline in a desktop browser.
-Eight karts race three laps around a lantern-lit night-market circuit:
+Eight karts race three laps around a gamelan-festival night-market circuit:
 drift through the bends to charge a boost, grab item lanterns for a sambal
 boost, a coconut shield, a raincloud or a coin magnet, and cross the
 finish arch first.

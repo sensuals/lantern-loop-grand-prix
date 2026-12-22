@@ -1,4 +1,4 @@
-// The Lantern Loop circuit: a closed pseudo-3D road built from segments.
+// The Gamelan Grove circuit: a closed pseudo-3D road built from segments.
 // Each segment carries its curve, height, roadside scenery and item lanterns.
 
 export const SEGMENT_LENGTH = 200;

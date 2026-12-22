@@ -1,4 +1,4 @@
-// Lantern Loop Grand Prix: race loop, input, collisions and shot scenes.
+// Gamelan Grove Grand Prix: race loop, input, collisions and shot scenes.
 // Eight karts, three laps, item lanterns, drift boosts and a finish arch.
 
 import { buildTrack, findSegment, trackLength, trackOutline, PLAYER_Z, SEGMENT_LENGTH, TOTAL_LAPS } from './track.js';
@@ -300,6 +300,7 @@ function draw() {
     ...state,
     lap: state.lap,
     position: state.position_,
+    standingsNames: standings(state.racers).map((r) => ({ name: r.name, color: r.color, isPlayer: r.isPlayer })),
     speedKmh: Math.max(0, state.player.speed / MAX_SPEED) * 148,
   });
   if (state.phase === 'ready' || state.phase === 'countdown') drawTitle(ctx, state);
@@ -363,7 +364,7 @@ function poseShot(name) {
     const base = 142 * SEGMENT_LENGTH;
     place(base, 0.12, MAX_SPEED * 0.92, 1, 5, ITEMS.raincloud, 7, 31.2);
     state.shieldTime = 6;
-    const gaps = [7400, 4600, 2700, -2600, -5900, -9800, -14200];
+    const gaps = [8600, 6200, 4300, 2700, -2600, -5900, -9800];
     state.racers.forEach((r, i) => {
       if (r.isPlayer) return;
       r.progress = base + gaps[i];
